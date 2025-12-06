@@ -1,0 +1,11 @@
+# Generated PDFs
+*.pdf
+
+# Export directories
+exports/
+
+# Temporary files
+.tmp-*.md
+
+node_modules/
+bun.lock

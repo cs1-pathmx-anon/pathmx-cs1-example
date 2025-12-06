@@ -1,0 +1,70 @@
+# Private student data - NEVER commit to repository
+# Keep PII separate and local-only
+
+# Private student records
+students/private/
+*.private.md
+
+# Grade records
+grades/
+*.grades.csv
+
+# ID mapping (links anonymous IDs to real students)
+id-mapping.csv
+id-mapping.xlsx
+
+# Export outputs (regenerate as needed)
+# All exports are generated artifacts - commit only if needed for deployment
+exports/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# IDE directories
+.idea/
+.vscode/
+.cursor/
+*.code-workspace
+*.sublime-*
+
+# Temporary files from export scripts
+.tmp-*.md
+.tmp-*.css
+.tmp-*.json
+.tmp-*.pdf
+
+# Screenshot files (CleanShot, macOS default, etc.)
+CleanShot_*.png
+CleanShot_*.jpg
+CleanShot_*.jpeg
+Screenshot*.png
+Screen Shot*.png
+
+# Backup files
+*.bak
+*.backup
+
+# Dependencies and build artifacts
+node_modules/
+bun.lockb
+.bun/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Paper draft (not part of the example repository)
+# The paper "Toward True Differentiated Instruction with PathMX and Curriculum as Code"
+# describes the methodology; this repository demonstrates it in practice.
+main.tex

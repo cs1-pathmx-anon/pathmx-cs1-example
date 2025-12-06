@@ -1,0 +1,142 @@
+/* PathMX PDF Stylesheet for md-to-pdf
+ * Print-specific overrides for PDF export
+ * Imports base styles and adds print-specific rules
+ */
+
+@import "pathmx-base.css";
+
+/* Page Setup */
+@page {
+  size: letter;
+  margin: 1in;
+
+  /* Header */
+  @top-left {
+    content: var(--course-header);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica,
+      Arial, sans-serif;
+    font-size: 10pt;
+    color: #333;
+  }
+
+  @top-right {
+    content: counter(page);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica,
+      Arial, sans-serif;
+    font-size: 10pt;
+    color: #333;
+  }
+
+  /* Footer */
+  @bottom-center {
+    content: "PathMX Curriculum";
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica,
+      Arial, sans-serif;
+    font-size: 10pt;
+    color: #333;
+  }
+}
+
+/* Print-specific heading adjustments */
+h1 {
+  page-break-after: avoid;
+}
+
+h2 {
+  page-break-after: avoid;
+}
+
+h3 {
+  page-break-after: avoid;
+}
+
+h4 {
+  page-break-after: avoid;
+}
+
+/* Print-specific paragraph adjustments */
+p {
+  orphans: 3;
+  widows: 3;
+}
+
+li {
+  orphans: 3;
+  widows: 3;
+}
+
+/* Print-specific code block adjustments */
+pre {
+  page-break-inside: avoid;
+}
+
+/* Shiki code block container for PDF */
+.shiki-container {
+  margin: 1em 0;
+  page-break-inside: avoid;
+}
+
+.shiki-container pre {
+  margin: 0;
+  padding: 1em;
+  background: transparent;
+  border: 1px solid #dcdcdc;
+  border-radius: 3px;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Shiki uses CSS variables - ensure light theme colors are used */
+.shiki-container pre.shiki {
+  background-color: var(--shiki-light-bg, #fff);
+  color: var(--shiki-light, #24292e);
+}
+
+.shiki-container span {
+  color: var(--shiki-light, #24292e);
+}
+
+/* Print-specific table adjustments */
+table {
+  page-break-inside: avoid;
+}
+
+/* Print-specific image adjustments */
+img {
+  page-break-inside: avoid;
+}
+
+/* Print-specific title page */
+.title-page {
+  page-break-after: always;
+}
+
+/* Links - For print/PDF: Links appear as bold titles, not blue hyperlinks */
+a {
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: default;
+  pointer-events: none;
+}
+
+a:hover,
+a:active,
+a:visited {
+  color: #333;
+  text-decoration: none;
+}
+
+/* Print-specific adjustments */
+@media print {
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  pre,
+  code {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
